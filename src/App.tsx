@@ -1,9 +1,5 @@
-/**
- * Zaika Junction - Online Ordering Web Application
- * Production-quality Phase-1 demo proposal for restaurant owners.
- */
-
 import React, { useState, useEffect } from 'react';
+import { ShoppingBag } from 'lucide-react';
 import { CartProvider, useCart } from './context/CartContext';
 import { OrderProvider, useOrder } from './context/OrderContext';
 import { FirebaseService } from './services/firebaseService';
@@ -17,6 +13,7 @@ import { Toast } from './components/common/Toast';
 
 // Storefront Components
 import { Hero } from './components/home/Hero';
+import { DarbarSpecialSection } from './components/home/DarbarSpecialSection';
 import { OffersBanner } from './components/home/OffersBanner';
 import { TodaySpecial } from './components/home/TodaySpecial';
 import { PopularDishes } from './components/home/PopularDishes';
@@ -30,7 +27,6 @@ import { MenuPage } from './components/menu/MenuPage';
 import { FoodDetailModal } from './components/menu/FoodDetailModal';
 import { CartDrawer } from './components/cart/CartDrawer';
 import { ReservationModal } from './components/home/ReservationModal';
-import { NextJsInfoModal } from './components/common/NextJsInfoModal';
 
 // Checkout & Order Tracking
 import { CheckoutPage } from './components/checkout/CheckoutPage';
@@ -63,14 +59,11 @@ function MainApp() {
   const [selectedItemForDetails, setSelectedItemForDetails] = useState<MenuItem | null>(null);
   const [latestConfirmedOrder, setLatestConfirmedOrder] = useState<Order | null>(null);
   const [isGlobalReservationOpen, setIsGlobalReservationOpen] = useState(false);
-  const [isNextJsInfoOpen, setIsNextJsInfoOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
-  const { setIsCartOpen } = useCart();
+  const { totalItemsCount, setIsCartOpen } = useCart();
   const { setActiveOrder } = useOrder();
 
   const loadData = async () => {
-    setIsLoading(true);
     const [fetchedItems, fetchedOffers, fetchedCustomers] = await Promise.all([
       FirebaseService.getMenuItems(),
       FirebaseService.getOffers(),
@@ -79,29 +72,24 @@ function MainApp() {
     setMenuItems(fetchedItems);
     setOffers(fetchedOffers);
     setCustomers(fetchedCustomers);
-    setIsLoading(false);
   };
 
   useEffect(() => {
     loadData();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    const handlePopState = () => {
-      setCurrentView(getViewFromPath());
-    };
+    const handlePopState = () => setCurrentView(getViewFromPath());
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   const handleNavigate = (view: string) => {
-    setCurrentView(view as any);
+    setCurrentView(view as typeof currentView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     const targetPath = view === 'home' ? '/' : `/${view}`;
     try {
       if (window.location.pathname !== targetPath) {
         window.history.pushState({ view }, '', targetPath);
       }
-    } catch (e) {
+    } catch {
       // safe fallback
     }
   };
@@ -113,7 +101,6 @@ function MainApp() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // If viewing Admin Portal, render dedicated AdminLayout
   if (currentView === 'admin') {
     return (
       <div className="min-h-screen bg-[#f8f7f4] text-stone-900">
@@ -131,19 +118,15 @@ function MainApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col justify-between selection:bg-amber-400 selection:text-stone-950">
-      {/* Global Top Bar matching PDF screenshot */}
+    <div className="min-h-screen bg-[#fdfbf7] text-[#2c1d13] flex flex-col justify-between selection:bg-[#f3dfa8] selection:text-[#2c1d13]">
       <Header
         currentView={currentView}
         onNavigate={handleNavigate}
         onOpenReservation={() => setIsGlobalReservationOpen(true)}
-        onOpenNextJsInfo={() => setIsNextJsInfoOpen(true)}
       />
 
-      {/* Global Notifications (Simulated WhatsApp & SMS Alerts) */}
       <Toast />
 
-      {/* Main Page Router */}
       <main className="flex-1">
         {currentView === 'home' && (
           <>
@@ -152,20 +135,25 @@ function MainApp() {
               onViewMenu={() => handleNavigate('menu')}
               onSeeAllOffers={() => handleNavigate('offers')}
             />
-            <TodaySpecial
-              items={menuItems}
+            <DarbarSpecialSection
               onSelectForDetails={(item) => setSelectedItemForDetails(item)}
               onViewMenu={() => handleNavigate('menu')}
             />
-            <PopularDishes
-              items={menuItems}
-              onSelectForDetails={(item) => setSelectedItemForDetails(item)}
-              onViewMenu={() => handleNavigate('menu')}
-            />
+            <div className="bg-[#f8f3ea] border-y border-[#e8dcc8]">
+              <PopularDishes
+                items={menuItems}
+                onSelectForDetails={(item) => setSelectedItemForDetails(item)}
+                onViewMenu={() => handleNavigate('menu')}
+              />
+            </div>
             <OffersBanner />
-            <WhyChooseUs />
+            <div className="bg-[#f8f3ea] border-y border-[#e8dcc8]">
+              <WhyChooseUs />
+            </div>
             <Reviews />
-            <RestaurantInfo />
+            <div className="bg-[#f8f3ea] border-t border-[#e8dcc8]">
+              <RestaurantInfo />
+            </div>
           </>
         )}
 
@@ -180,13 +168,11 @@ function MainApp() {
         {currentView === 'offers' && (
           <div className="py-6">
             <OffersBanner />
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
-              <TodaySpecial
-                items={menuItems}
-                onSelectForDetails={(item) => setSelectedItemForDetails(item)}
-                onViewMenu={() => handleNavigate('menu')}
-              />
-            </div>
+            <TodaySpecial
+              items={menuItems}
+              onSelectForDetails={(item) => setSelectedItemForDetails(item)}
+              onViewMenu={() => handleNavigate('menu')}
+            />
           </div>
         )}
 
@@ -212,13 +198,27 @@ function MainApp() {
         {currentView === 'story' && <StorySection />}
       </main>
 
-      {/* Slide-out Cart Drawer */}
+      {/* Global Floating Cart Button on non-menu/checkout pages */}
+      {totalItemsCount > 0 && currentView !== 'menu' && currentView !== 'checkout' && (
+        <button
+          type="button"
+          onClick={() => setIsCartOpen(true)}
+          aria-label="Open cart"
+          className="fixed bottom-[70px] md:bottom-6 right-4 sm:right-6 z-30 flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#b87d14] hover:bg-[#9f6a0e] text-white font-semibold text-sm shadow-lg shadow-[#5a3b08]/20 transition-colors cursor-pointer"
+        >
+          <ShoppingBag className="w-4 h-4" />
+          <span>Cart</span>
+          <span className="bg-white text-[#2c1d13] px-1.5 py-0.5 rounded font-mono tabular-nums text-xs font-bold">
+            {totalItemsCount}
+          </span>
+        </button>
+      )}
+
       <CartDrawer
         onProceedToCheckout={() => handleNavigate('checkout')}
         onExploreMenu={() => handleNavigate('menu')}
       />
 
-      {/* Food Details & Add-ons Customization Modal */}
       {selectedItemForDetails && (
         <FoodDetailModal
           item={selectedItemForDetails}
@@ -226,22 +226,13 @@ function MainApp() {
         />
       )}
 
-      {/* Global Table & Cabin Reservation Modal */}
       <ReservationModal
         isOpen={isGlobalReservationOpen}
         onClose={() => setIsGlobalReservationOpen(false)}
       />
 
-      {/* Next.js 15 App Router Architecture Modal */}
-      <NextJsInfoModal
-        isOpen={isNextJsInfoOpen}
-        onClose={() => setIsNextJsInfoOpen(false)}
-      />
-
-      {/* Footer */}
       <Footer onNavigate={handleNavigate} />
 
-      {/* Sticky Mobile Bottom Navigation */}
       <MobileBottomNav currentView={currentView} onNavigate={handleNavigate} />
     </div>
   );

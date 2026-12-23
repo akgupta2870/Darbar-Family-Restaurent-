@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Edit2, Trash2, Check, X, Search, Sparkles, SlidersHorizontal, Image } from 'lucide-react';
-import { MenuItem, FoodCategory, FoodType } from '../../types';
+import { MenuItem, FoodCategory, FoodType, MENU_CATEGORIES } from '../../types';
 import { FirebaseService } from '../../services/firebaseService';
 import { useOrder } from '../../context/OrderContext';
 
@@ -19,7 +19,7 @@ export const AdminMenu: React.FC<AdminMenuProps> = ({ menuItems, onRefreshMenu }
   // Form state
   const [formData, setFormData] = useState<Partial<MenuItem>>({
     name: '',
-    category: 'Main Course',
+    category: 'Main Course – Veg',
     description: '',
     price: 250,
     type: 'veg',
@@ -28,20 +28,12 @@ export const AdminMenu: React.FC<AdminMenuProps> = ({ menuItems, onRefreshMenu }
     isAvailable: true,
   });
 
-  const categories: FoodCategory[] = [
-    'Starters',
-    'Main Course',
-    'Breads',
-    'Rice & Biryani',
-    'Chinese',
-    'Beverages',
-    'Desserts',
-  ];
+  const categories: FoodCategory[] = MENU_CATEGORIES;
 
   const handleOpenAdd = () => {
     setFormData({
       name: '',
-      category: 'Main Course',
+      category: 'Main Course – Veg',
       description: '',
       price: 250,
       type: 'veg',

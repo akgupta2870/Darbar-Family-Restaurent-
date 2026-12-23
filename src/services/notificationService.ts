@@ -6,6 +6,7 @@
  */
 
 import { Order, OrderStatus } from '../types';
+import { RESTAURANT_WHATSAPP_NUMBER } from '../config/restaurantConfig';
 
 export interface NotificationEvent {
   id: string;
@@ -36,8 +37,8 @@ export const NotificationService = {
     });
   },
 
-  generateWhatsAppOrderUrl(whatsappNumber: string, orderId?: string, query?: string): string {
-    const cleanNumber = whatsappNumber.replace(/[^0-9]/g, '');
+  generateWhatsAppOrderUrl(whatsappNumber?: string, orderId?: string, query?: string): string {
+    const cleanNumber = (whatsappNumber || RESTAURANT_WHATSAPP_NUMBER).replace(/[^0-9]/g, '');
     let text = 'Hi Darbar Cafe & Restaurant, I would like to explore your menu & place an order.';
     if (orderId) {
       text = `Hi Darbar Cafe & Restaurant, I would like to know the update on my order #${orderId}.`;

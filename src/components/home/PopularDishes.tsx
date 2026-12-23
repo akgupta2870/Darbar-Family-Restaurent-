@@ -14,13 +14,21 @@ export const PopularDishes: React.FC<PopularDishesProps> = ({
   onSelectForDetails,
   onViewMenu,
 }) => {
-  // Select the 4 main popular dishes shown in the user's PDF screenshot
-  const popularNames = ['butter chicken', 'paneer butter masala', 'chicken dum biryani', 'garlic naan'];
-  
-  let popularList: MenuItem[] = [];
-  popularNames.forEach((pName) => {
-    const found = items.find((i) => i.name.toLowerCase().includes(pName));
-    if (found && !popularList.includes(found)) popularList.push(found);
+  const popularIds = [
+    'mcc-butter-masala',
+    'mcv-paneer-butter-masala',
+    'biryani-chicken-dum',
+    'brd-garlic-naan',
+    'tv-paneer-tikka',
+    'momo-paneer-kurkure',
+    'pizza-chicken-tikka',
+    'des-brownie-ice-cream',
+  ];
+
+  const popularList: MenuItem[] = [];
+  popularIds.forEach((id) => {
+    const found = items.find((i) => i.id === id);
+    if (found) popularList.push(found);
   });
 
   if (popularList.length < 4) {
@@ -32,20 +40,32 @@ export const PopularDishes: React.FC<PopularDishesProps> = ({
   }
 
   return (
-    <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      {/* Section Header matching Screenshot */}
-      <div className="mb-8">
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
-          Popular Dishes
-        </h2>
-        <p className="text-xs sm:text-sm text-stone-500 mt-1">
-          What everyone orders at Darbar
-        </p>
+    <section className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div className="text-xs font-semibold text-[#b87d14] mb-1">
+            Loved by Families
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#2c1d13]">
+            Popular Dishes
+          </h2>
+          <p className="text-sm text-[#5c4636] mt-1">
+            Comforting classics and guest favourites ordered every day at Darbar.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onViewMenu}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b87d14] hover:text-[#9f6a0e] transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
+        >
+          <span>Explore full menu</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
 
-      {/* 4-Item Grid matching Screenshot */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {popularList.slice(0, 4).map((item) => (
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {popularList.slice(0, 8).map((item) => (
           <FoodCard
             key={item.id}
             item={item}
@@ -54,13 +74,13 @@ export const PopularDishes: React.FC<PopularDishesProps> = ({
         ))}
       </div>
 
-      {/* Centered Explore Button matching Screenshot */}
       <div className="mt-10 text-center">
         <button
+          type="button"
           onClick={onViewMenu}
-          className="px-6 py-2.5 rounded-full border border-stone-300 hover:border-stone-400 bg-white hover:bg-stone-50 text-stone-800 font-semibold text-xs transition-colors cursor-pointer shadow-xs"
+          className="px-7 py-3 rounded-xl bg-white border border-[#c99732] hover:bg-[#b87d14] text-[#2c1d13] hover:text-white font-semibold text-sm transition-colors cursor-pointer shadow-xs"
         >
-          Explore the full menu
+          Browse All {items.length} Dishes
         </button>
       </div>
     </section>

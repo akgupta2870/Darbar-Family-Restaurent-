@@ -30,36 +30,35 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
   ];
 
   return (
-    <div className="py-10 md:py-16 max-w-3xl mx-auto px-4 sm:px-6">
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-xl space-y-8">
-        {/* Top Confirmation Banner */}
+    <div className="py-10 md:py-16 max-w-3xl mx-auto px-4 sm:px-6 text-[#2c1d13]">
+      <div className="bg-white border border-[#e5d8c5] rounded-2xl p-6 sm:p-8 shadow-lg shadow-[#2c1d13]/5 space-y-8">
         <div className="text-center space-y-3">
-          <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 border border-emerald-300 flex items-center justify-center mx-auto animate-bounce">
+          <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-9 h-9" />
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
-            <span>✓ Order Confirmed at Darbar</span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200">
+            <span>✓ Order Saved at Darbar</span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#2c1d13]">
             Thank you, {order.customerName}!
           </h1>
 
           <div className="flex items-center justify-center gap-3 text-xs">
-            <span className="text-stone-500">Order Number:</span>
-            <span className="font-mono font-bold text-amber-700 text-sm">#{order.orderId}</span>
+            <span className="text-[#755c47]">Order Number:</span>
+            <span className="font-mono font-bold text-[#b87d14] text-sm">#{order.orderId}</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 max-w-md mx-auto flex items-center justify-center gap-3 text-xs text-stone-700">
-            <Clock className="w-4 h-4 text-amber-700 shrink-0" />
-            <span>Estimated Delivery: <strong className="text-stone-900">35–45 minutes</strong></span>
+          <div className="p-3 rounded-xl bg-[#fdf3dc] border border-[#e6cf98] max-w-md mx-auto flex items-center justify-center gap-3 text-xs text-[#2c1d13]">
+            <Clock className="w-4 h-4 text-[#b87d14] shrink-0" />
+            <span>Estimated Preparation / Delivery: <strong>35–45 minutes</strong></span>
           </div>
         </div>
 
         {/* Status Stepper Progression */}
-        <div className="py-4 border-y border-stone-200">
-          <div className="text-xs font-bold text-stone-600 uppercase tracking-wider mb-4 text-center">
+        <div className="py-5 border-y border-[#ece1cf]">
+          <div className="text-[11px] font-bold text-[#b87d14] uppercase tracking-[0.18em] mb-4 text-center">
             Kitchen Preparation Pipeline
           </div>
           <div className="grid grid-cols-5 gap-1 relative text-center">
@@ -68,15 +67,15 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
                 <div
                   className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-colors ${
                     step.done
-                      ? 'bg-amber-500 text-stone-950 ring-4 ring-amber-100'
-                      : 'bg-stone-100 text-stone-400 border border-stone-300'
+                      ? 'bg-[#b87d14] text-white ring-4 ring-[#fdf3dc]'
+                      : 'bg-[#faf6ee] text-[#a08d77] border border-[#e5d8c5]'
                   }`}
                 >
                   {step.done ? '✓' : idx + 1}
                 </div>
                 <span
                   className={`text-[11px] mt-2 font-medium leading-tight ${
-                    step.done ? 'text-amber-900 font-bold' : 'text-stone-400'
+                    step.done ? 'text-[#2c1d13] font-semibold' : 'text-[#8f7a64]'
                   }`}
                 >
                   {step.title}
@@ -88,39 +87,45 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
 
         {/* Order Details & Summary */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-          {/* Left: Items Summary */}
-          <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-3">
-            <h3 className="font-bold text-stone-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-              <Utensils className="w-3.5 h-3.5 text-amber-700" />
+          <div className="p-4 rounded-xl bg-[#faf6ee] border border-[#e5d8c5] space-y-3">
+            <h3 className="font-bold text-[#2c1d13] uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+              <Utensils className="w-3.5 h-3.5 text-[#b87d14]" />
               <span>Dishes Ordered ({order.items.length})</span>
             </h3>
 
-            <div className="divide-y divide-stone-200 space-y-2">
+            <div className="divide-y divide-[#ece1cf] space-y-2">
               {order.items.map((item) => (
                 <div key={item.id} className="pt-2 first:pt-0 flex items-start justify-between gap-2">
                   <div>
-                    <span className="font-bold text-stone-900">
+                    <span className="font-semibold text-[#2c1d13]">
                       {item.quantity}x {item.menuItem.name}
                     </span>
+                    {item.selectedPortion && (
+                      <div className="text-[10px] text-[#b87d14]">
+                        Portion: {item.selectedPortion.label}
+                      </div>
+                    )}
                     {item.selectedAddOns?.length > 0 && (
-                      <div className="text-[10px] text-stone-500">
+                      <div className="text-[10px] text-[#755c47]">
                         {item.selectedAddOns.map((a) => a.name).join(', ')}
                       </div>
                     )}
                   </div>
-                  <span className="font-mono text-stone-700 font-medium">₹{item.itemTotal}</span>
+                  <span className="font-mono text-[#2c1d13] font-semibold">₹{item.itemTotal}</span>
                 </div>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-stone-200 space-y-1 text-stone-600">
+            <div className="pt-3 border-t border-[#e5d8c5] space-y-1 text-[#5c4636]">
               <div className="flex justify-between">
                 <span>Subtotal</span>
-                <span className="font-mono text-stone-900 font-medium">₹{order.subtotal}</span>
+                <span className="font-mono text-[#2c1d13] font-medium">₹{order.subtotal}</span>
               </div>
               <div className="flex justify-between">
                 <span>Delivery Fee</span>
-                <span className="font-mono text-stone-900 font-medium">{order.deliveryFee === 0 ? 'FREE' : `₹${order.deliveryFee}`}</span>
+                <span className="font-mono text-[#2c1d13] font-medium">
+                  {order.deliveryFee === 0 ? 'As confirmed / Free' : `₹${order.deliveryFee}`}
+                </span>
               </div>
               {order.discount > 0 && (
                 <div className="flex justify-between text-emerald-700 font-semibold">
@@ -128,46 +133,45 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
                   <span className="font-mono">-₹{order.discount}</span>
                 </div>
               )}
-              <div className="flex justify-between font-bold text-stone-900 pt-1 text-sm border-t border-stone-300">
+              <div className="flex justify-between font-bold text-[#2c1d13] pt-2 text-sm border-t border-[#e5d8c5]">
                 <span>Total Amount</span>
-                <span className="font-mono text-stone-950 font-bold">₹{order.total}</span>
+                <span className="font-mono text-[#b87d14]">₹{order.total}</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Delivery Info & Payment Status */}
-          <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-4">
+          <div className="p-4 rounded-xl bg-[#faf6ee] border border-[#e5d8c5] space-y-4">
             <div>
-              <h3 className="font-bold text-stone-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5 mb-2">
-                <MapPin className="w-3.5 h-3.5 text-amber-700" />
+              <h3 className="font-bold text-[#2c1d13] uppercase tracking-wider text-[11px] flex items-center gap-1.5 mb-2">
+                <MapPin className="w-3.5 h-3.5 text-[#b87d14]" />
                 <span>Delivery Address</span>
               </h3>
-              <p className="text-stone-700 leading-relaxed font-medium">
-                {order.deliveryAddress || 'Self Pickup at Restaurant'}
+              <p className="text-[#4a3525] leading-relaxed font-medium">
+                {order.deliveryAddress || 'Self Pickup / Takeaway at Restaurant'}
               </p>
               {order.landmark && (
-                <p className="text-stone-500 text-[11px] mt-0.5">
+                <p className="text-[#755c47] text-[11px] mt-0.5">
                   Landmark: {order.landmark}
                 </p>
               )}
               {order.pincode && (
-                <p className="text-stone-500 text-[11px]">
+                <p className="text-[#755c47] text-[11px]">
                   Pincode: {order.pincode}
                 </p>
               )}
             </div>
 
-            <div className="pt-3 border-t border-stone-200">
-              <div className="font-bold text-stone-900 uppercase tracking-wider text-[11px] mb-1.5">
+            <div className="pt-3 border-t border-[#e5d8c5]">
+              <div className="font-bold text-[#2c1d13] uppercase tracking-wider text-[11px] mb-1.5">
                 Payment Status
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-stone-700 font-medium">{order.paymentMethod}</span>
+                <span className="text-[#4a3525] font-medium">{order.paymentMethod}</span>
                 <span
                   className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                     order.paymentStatus === 'Paid'
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                      : 'bg-amber-100 text-amber-900 border border-amber-300'
+                      ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                      : 'bg-[#fdf3dc] text-[#7a5210] border border-[#e6cf98]'
                   }`}
                 >
                   {order.paymentStatus}
@@ -175,8 +179,8 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
               </div>
             </div>
 
-            <div className="pt-2 text-[11px] text-stone-600 bg-white p-2.5 rounded-lg border border-stone-200 shadow-xs">
-              💬 Real-time updates have been dispatched to WhatsApp & SMS.
+            <div className="pt-2 text-[11px] text-[#5c4636] bg-white p-3 rounded-lg border border-[#e5d8c5]">
+              Tap <strong className="text-[#2c1d13]">Contact Restaurant</strong> below to confirm your order directly on WhatsApp.
             </div>
           </div>
         </div>
@@ -185,27 +189,27 @@ export const OrderConfirmedPage: React.FC<OrderConfirmedPageProps> = ({
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={onTrackOrder}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#b87d14] hover:bg-[#9f6a0e] text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
-            <span>Track Order Real-Time</span>
+            <span>Track Order</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 
           <button
             onClick={onContinueShopping}
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-[#faf6ee] text-[#2c1d13] border border-[#d8c8ae] font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4 text-amber-700" />
-            <span>Continue Shopping</span>
+            <ShoppingBag className="w-4 h-4 text-[#b87d14]" />
+            <span>Continue Ordering</span>
           </button>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 text-emerald-600" />
+            <MessageCircle className="w-4 h-4" />
             <span>Contact Restaurant</span>
           </a>
         </div>

@@ -12,37 +12,35 @@ export const Toast: React.FC = () => {
   const isSuccess = toast.type === 'success';
 
   return (
-    <div className="fixed top-20 right-4 sm:right-6 z-50 max-w-sm sm:max-w-md w-full animate-in slide-in-from-top-4 fade-in duration-200">
+    <div className="fixed top-20 right-4 sm:right-6 z-50 max-w-sm w-full">
       <div
-        className={`p-3.5 rounded-xl shadow-xl border flex items-start gap-3 backdrop-blur-xl ${
+        className={`p-3.5 rounded-xl shadow-lg shadow-[#2c1d13]/10 border flex items-start gap-3 bg-white/95 backdrop-blur-md ${
           isWhatsApp
-            ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+            ? 'border-emerald-300 text-[#2c1d13]'
             : isSMS
-            ? 'bg-indigo-50 border-indigo-300 text-indigo-950'
+            ? 'border-sky-300 text-[#2c1d13]'
             : isSuccess
-            ? 'bg-amber-50 border-amber-300 text-amber-950'
-            : 'bg-white border-stone-300 text-stone-900'
+            ? 'border-[#d8be88] text-[#2c1d13]'
+            : 'border-[#e5d8c5] text-[#2c1d13]'
         }`}
       >
-        <div className="p-1 rounded-lg shrink-0 mt-0.5">
+        <div className="shrink-0 mt-0.5">
           {isWhatsApp && <MessageCircle className="w-5 h-5 text-emerald-600" />}
-          {isSMS && <MessageSquare className="w-5 h-5 text-indigo-600" />}
-          {isSuccess && <CheckCircle2 className="w-5 h-5 text-amber-600" />}
-          {!isWhatsApp && !isSMS && !isSuccess && <Info className="w-5 h-5 text-sky-600" />}
+          {isSMS && <MessageSquare className="w-5 h-5 text-sky-600" />}
+          {isSuccess && <CheckCircle2 className="w-5 h-5 text-[#b87d14]" />}
+          {!isWhatsApp && !isSMS && !isSuccess && <Info className="w-5 h-5 text-[#755c47]" />}
         </div>
 
         <div className="flex-1 text-xs min-w-0 pr-1">
-          <div className="font-semibold text-stone-900 mb-0.5 flex items-center justify-between">
-            <span className="truncate">{toast.title}</span>
-            <span className="text-[10px] text-stone-500 font-normal ml-2">Simulated</span>
-          </div>
-          <p className="leading-relaxed text-stone-700 break-words">{toast.message}</p>
+          <div className="font-semibold text-[#2c1d13] mb-0.5 truncate">{toast.title}</div>
+          <p className="leading-relaxed text-[#5c4636] break-words">{toast.message}</p>
         </div>
 
         <button
+          type="button"
           onClick={clearToast}
           aria-label="Dismiss notification"
-          className="text-stone-400 hover:text-stone-900 shrink-0 p-1 rounded-md transition-colors"
+          className="text-[#8a7560] hover:text-[#2c1d13] shrink-0 p-1 rounded-md transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>

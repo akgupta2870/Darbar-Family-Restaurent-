@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { X, Plus, Minus, Check, ShoppingBag } from 'lucide-react';
-import { MenuItem, AddOnOption } from '../../types';
+import React, { useState, useEffect } from 'react';
+import { X, Plus, Minus, Check, ShoppingBag, Clock, UtensilsCrossed } from 'lucide-react';
+import { MenuItem, AddOnOption, PortionOption } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useOrder } from '../../context/OrderContext';
 
@@ -13,135 +13,167 @@ export const FoodDetailModal: React.FC<FoodDetailModalProps> = ({ item, onClose 
   const { addToCart } = useCart();
   const { showToast } = useOrder();
 
+  const hasPortions = Boolean(item?.portions && item.portions.length > 0);
+  const [selectedPortionId, setSelectedPortionId] = useState<string>(
+    hasPortions ? item!.portions![0].id : ''
+  );
   const [quantity, setQuantity] = useState(1);
   const [selectedAddOns, setSelectedAddOns] = useState<AddOnOption[]>([]);
   const [instructions, setInstructions] = useState('');
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    if (item) {
+      setSelectedPortionId(item.portions && item.portions.length > 0 ? item.portions[0].id : '');
+      setQuantity(1);
+      setSelectedAddOns([]);
+      setInstructions('');
+      setImgError(false);
+    }
+  }, [item]);
 
   if (!item) return null;
 
+  const activePortion: PortionOption | undefined = hasPortions
+    ? item.portions!.find((p) => p.id === selectedPortionId) || item.portions![0]
+    : undefined;
+
   const toggleAddOn = (addon: AddOnOption) => {
-    setSelectedAddOns((prev) => {
-      const exists = prev.some((a) => a.id === addon.id);
-      if (exists) {
-        return prev.filter((a) => a.id !== addon.id);
-      } else {
-        return [...prev, addon];
-      }
-    });
+    setSelectedAddOns((prev) =>
+      prev.some((a) => a.id === addon.id)
+        ? prev.filter((a) => a.id !== addon.id)
+        : [...prev, addon]
+    );
   };
 
+  const basePrice = activePortion ? activePortion.price : item.price;
   const addOnTotal = selectedAddOns.reduce((sum, a) => sum + a.price, 0);
-  const unitPrice = item.price + addOnTotal;
+  const unitPrice = basePrice + addOnTotal;
   const totalPrice = unitPrice * quantity;
 
   const handleAddToCart = () => {
-    addToCart(item, quantity, selectedAddOns, instructions);
-    showToast('Added to Cart', `${quantity}x ${item.name} added to your order`, 'success');
+    addToCart(item, quantity, selectedAddOns, instructions, activePortion);
+    showToast(
+      'Added to Cart',
+      `${quantity}x ${item.name}${activePortion ? ` (${activePortion.label})` : ''} added`,
+      'success'
+    );
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="relative bg-white border border-stone-200 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl text-stone-900 my-8">
-        {/* Close Button */}
+    <div
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#2c1d13]/50 backdrop-blur-xs flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative bg-white border border-[#e5d8c5] rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl text-[#2c1d13] my-8"
+      >
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close food details modal"
-          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-stone-900/60 hover:bg-stone-900 text-white backdrop-blur-md transition-colors"
+          className="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/95 hover:bg-white text-[#2c1d13] border border-[#e5d8c5] shadow-sm transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Hero Food Image */}
-        <div className="relative h-56 sm:h-64 w-full bg-stone-100">
-          <img
-            src={item.image}
-            alt={item.name}
-            className="w-full h-full object-cover"
-            referrerPolicy="no-referrer"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="relative h-56 sm:h-64 w-full bg-[#f2eadc]">
+          {!imgError && item.image ? (
+            <img
+              src={item.image}
+              alt={item.name}
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center text-[#b87d14]">
+              <UtensilsCrossed className="w-10 h-10 mb-2" />
+              <span className="font-serif text-sm text-[#2c1d13]">{item.name}</span>
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#24170f]/70 via-transparent to-transparent" />
 
-          {/* Veg / Non-Veg Indicator on Image */}
-          <div className="absolute bottom-3 left-4 flex items-center gap-2">
-            <span
-              className={`w-4 h-4 rounded-xs border-2 flex items-center justify-center bg-white shadow-xs ${
-                item.type === 'veg' ? 'border-emerald-600' : 'border-rose-600'
-              }`}
-            >
+          <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between text-xs text-white">
+            <div className="flex items-center gap-2">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  item.type === 'veg' ? 'bg-emerald-600' : 'bg-rose-600'
+                className={`w-4 h-4 rounded-xs border flex items-center justify-center bg-white/95 ${
+                  item.type === 'veg' ? 'border-[#15803d]' : 'border-[#b91c1c]'
                 }`}
-              />
-            </span>
-            <span className="text-xs font-semibold capitalize text-white drop-shadow">
-              {item.type} · {item.category}
-            </span>
-            {item.isBestseller && (
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-stone-950 uppercase tracking-wide">
-                Bestseller
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    item.type === 'veg' ? 'bg-[#15803d]' : 'bg-[#b91c1c]'
+                  }`}
+                />
+              </span>
+              <span className="font-semibold text-[#fdf3dc]">
+                {item.type === 'veg' ? 'Veg' : 'Non-Veg'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="text-white/90 truncate">{item.category}</span>
+            </div>
+            {item.preparationTimeLabel && (
+              <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#fdf3dc]">
+                <Clock className="w-3.5 h-3.5" />
+                {item.preparationTimeLabel}
               </span>
             )}
           </div>
         </div>
 
-        {/* Body Content */}
         <div className="p-5 sm:p-6 space-y-5">
           <div>
             <div className="flex items-start justify-between gap-4">
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-stone-900">
+              <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2c1d13]">
                 {item.name}
               </h3>
-              <div className="text-xl font-bold text-stone-900 font-mono shrink-0">
-                ₹{item.price}
+              <div className="text-xl font-bold text-[#2c1d13] font-mono tabular-nums shrink-0">
+                ₹{basePrice}
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-stone-600 mt-2 leading-relaxed">
-              {item.description}
-            </p>
+            {item.portionNote && (
+              <div className="text-xs text-[#755c47] mt-1">Serving: {item.portionNote}</div>
+            )}
+            {item.description && (
+              <p className="text-xs sm:text-sm text-[#5c4636] mt-2 leading-relaxed">
+                {item.description}
+              </p>
+            )}
+            {item.isMadeToOrder && (
+              <p className="text-xs text-[#b87d14] font-medium mt-2">
+                Freshly prepared on order. Please allow time as confirmed by the restaurant.
+              </p>
+            )}
           </div>
 
-          {/* Add-ons list if available */}
-          {item.availableAddOns && item.availableAddOns.length > 0 && (
-            <div className="space-y-2.5 pt-2 border-t border-stone-200">
+          {/* Portion Selector */}
+          {hasPortions && (
+            <div className="space-y-2.5 pt-3 border-t border-[#ece1cf]">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-bold uppercase tracking-wider text-stone-800">
-                  Customise & Add-Ons
+                <label className="text-xs font-semibold text-[#2c1d13]">
+                  Select Portion
                 </label>
-                <span className="text-[11px] text-stone-500">Optional</span>
+                <span className="text-[11px] text-[#755c47]">Required</span>
               </div>
-
-              <div className="space-y-2">
-                {item.availableAddOns.map((addon) => {
-                  const isChecked = selectedAddOns.some((a) => a.id === addon.id);
-
+              <div className="grid grid-cols-2 gap-2.5">
+                {item.portions!.map((portion) => {
+                  const isSelected = activePortion?.id === portion.id;
                   return (
                     <button
                       type="button"
-                      key={addon.id}
-                      onClick={() => toggleAddOn(addon)}
-                      className={`w-full flex items-center justify-between p-2.5 rounded-lg border text-xs transition-all cursor-pointer ${
-                        isChecked
-                          ? 'bg-amber-50 border-amber-400 text-stone-900 font-medium'
-                          : 'bg-stone-50 border-stone-200 text-stone-700 hover:border-stone-300'
+                      key={portion.id}
+                      onClick={() => setSelectedPortionId(portion.id)}
+                      className={`flex items-center justify-between p-3 rounded-xl border text-xs transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#fdf3dc] border-[#b87d14] text-[#2c1d13] font-semibold'
+                          : 'bg-[#faf6ee] border-[#e5d8c5] text-[#5c4636] hover:border-[#c99732]'
                       }`}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-4 h-4 rounded border flex items-center justify-center transition-colors ${
-                            isChecked
-                              ? 'bg-amber-500 border-amber-500 text-stone-950'
-                              : 'border-stone-400'
-                          }`}
-                        >
-                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
-                        </div>
-                        <span>{addon.name}</span>
-                      </div>
-                      <span className="font-mono text-stone-900 font-bold">
-                        +₹{addon.price}
-                      </span>
+                      <span>{portion.label}</span>
+                      <span className="font-mono tabular-nums">₹{portion.price}</span>
                     </button>
                   );
                 })}
@@ -149,54 +181,98 @@ export const FoodDetailModal: React.FC<FoodDetailModalProps> = ({ item, onClose 
             </div>
           )}
 
-          {/* Special Instructions */}
-          <div className="space-y-1.5 pt-2 border-t border-stone-200">
-            <label className="text-xs font-bold text-stone-800">
-              Special Cooking Instructions
+          {/* Optional Add-ons */}
+          {item.availableAddOns && item.availableAddOns.length > 0 && (
+            <div className="space-y-2.5 pt-3 border-t border-[#ece1cf]">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-semibold text-[#2c1d13]">
+                  Add-Ons
+                </label>
+                <span className="text-[11px] text-[#755c47]">Optional</span>
+              </div>
+              <div className="space-y-2">
+                {item.availableAddOns.map((addon) => {
+                  const isChecked = selectedAddOns.some((a) => a.id === addon.id);
+                  return (
+                    <button
+                      type="button"
+                      key={addon.id}
+                      onClick={() => toggleAddOn(addon)}
+                      className={`w-full flex items-center justify-between p-2.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+                        isChecked
+                          ? 'bg-[#fdf3dc] border-[#b87d14] text-[#2c1d13] font-medium'
+                          : 'bg-[#faf6ee] border-[#e5d8c5] text-[#5c4636] hover:border-[#c99732]'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`w-4 h-4 rounded border flex items-center justify-center ${
+                            isChecked
+                              ? 'bg-[#b87d14] border-[#b87d14] text-white'
+                              : 'border-[#c5b093] bg-white'
+                          }`}
+                        >
+                          {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
+                        </span>
+                        <span>{addon.name}</span>
+                      </div>
+                      <span className="font-mono tabular-nums text-[#2c1d13]">+₹{addon.price}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Special Cooking Instructions */}
+          <div className="space-y-1.5 pt-3 border-t border-[#ece1cf]">
+            <label htmlFor="dish-instructions" className="text-xs font-semibold text-[#2c1d13]">
+              Special Instructions (Optional)
             </label>
             <input
+              id="dish-instructions"
               type="text"
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
-              placeholder="e.g. Less spicy / Extra mint chutney / No onion"
-              className="w-full px-3 py-2 rounded-lg bg-stone-50 border border-stone-300 text-xs text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors"
+              placeholder="e.g. Less spicy, extra mint chutney, dry/gravy..."
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#faf6ee] border border-[#e5d8c5] text-xs sm:text-sm text-[#2c1d13] placeholder-[#8f7a64] focus:outline-none focus:border-[#b87d14] transition-colors"
             />
           </div>
 
-          {/* Quantity Selector & Add Button */}
-          <div className="pt-4 border-t border-stone-200 flex items-center justify-between gap-4">
-            <div className="flex items-center border border-stone-300 rounded-xl bg-stone-50 p-1">
+          {/* Quantity & Add */}
+          <div className="pt-4 border-t border-[#ece1cf] flex items-center justify-between gap-4">
+            <div className="flex items-center border border-[#d8c8ae] rounded-xl bg-[#faf6ee] p-1">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Decrease quantity"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-stone-700 hover:bg-stone-200 transition-colors"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#2c1d13] hover:bg-[#efe5d2] transition-colors cursor-pointer"
               >
-                <Minus className="w-3.5 h-3.5" />
+                <Minus className="w-4 h-4" />
               </button>
-              <span className="w-8 text-center text-sm font-bold text-stone-900 font-mono">
+              <span className="w-9 text-center text-sm font-bold text-[#2c1d13] font-mono tabular-nums">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Increase quantity"
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-stone-700 hover:bg-stone-200 transition-colors"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#2c1d13] hover:bg-[#efe5d2] transition-colors cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="w-4 h-4" />
               </button>
             </div>
 
             <button
               type="button"
               onClick={handleAddToCart}
-              className="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-sm flex items-center justify-between shadow-md transition-all cursor-pointer"
+              className="flex-1 py-3 px-4 rounded-xl bg-[#b87d14] hover:bg-[#9f6a0e] text-white font-semibold text-sm flex items-center justify-between transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-2">
+              <span className="flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4" />
-                <span>Add to Cart</span>
-              </div>
-              <span className="font-mono font-bold">₹{totalPrice}</span>
+                Add to Cart
+              </span>
+              <span className="font-mono tabular-nums">₹{totalPrice}</span>
             </button>
           </div>
         </div>

@@ -4,31 +4,83 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  
-  --color-brand-gold: #b45309;
-  --color-brand-amber: #d97706;
-  --color-brand-light: #faf8f5;
-  --color-brand-card: #ffffff;
-  --color-brand-border: #e7e5e4;
+
+  --color-cream: #fdfbf7;
+  --color-cream-soft: #f8f3ea;
+  --color-beige: #f2eadc;
+  --color-warm-border: #e5d8c5;
+  --color-espresso: #2c1d13;
+  --color-brown: #4a3525;
+  --color-umber: #755c47;
+  --color-gold: #b87d14;
+  --color-gold-hover: #9f6a0e;
+  --color-gold-tint: #fdf3dc;
 }
 
 :root {
+  color-scheme: light;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: #fdfbf7;
+  color: #2c1d13;
 }
 
-/* Custom scrollbars for light theme */
+html {
+  scroll-behavior: smooth;
+  background-color: #fdfbf7;
+}
+
+body {
+  background-color: #fdfbf7;
+  color: #2c1d13;
+}
+
+/* Subtle traditional Indian diamond divider utility */
+.darbar-ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.darbar-ornament::before,
+.darbar-ornament::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c99732);
+}
+.darbar-ornament::after {
+  background: linear-gradient(90deg, #c99732, transparent);
+}
+
+/* Subtle horizontal scrollbar hide utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom warm ivory & gold scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5f3ef;
+  background: #f5efe3;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d3cd;
+  background: #d5c1a0;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #b87d14;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

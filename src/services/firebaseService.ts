@@ -64,12 +64,12 @@ const INITIAL_RESERVATIONS: TableReservation[] = [
 ];
 
 const STORAGE_KEYS = {
-  MENU_ITEMS: 'zj_firestore_menu_items',
-  ORDERS: 'zj_firestore_orders',
-  OFFERS: 'zj_firestore_offers',
-  CUSTOMERS: 'zj_firestore_customers',
-  SETTINGS: 'zj_firestore_settings',
-  RESERVATIONS: 'zj_firestore_reservations',
+  MENU_ITEMS: 'darbar_menu_items_pdf_v2',
+  ORDERS: 'darbar_orders_v2',
+  OFFERS: 'darbar_offers_v2',
+  CUSTOMERS: 'darbar_customers_v2',
+  SETTINGS: 'darbar_settings_v2',
+  RESERVATIONS: 'darbar_reservations_v2',
 };
 
 // Safe storage helper

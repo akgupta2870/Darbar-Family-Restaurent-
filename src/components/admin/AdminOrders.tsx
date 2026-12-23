@@ -113,7 +113,7 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({ orders, onUpdateStatus
                   </td>
                   <td className="py-3.5 px-4 max-w-[220px]">
                     <div className="text-slate-300 font-medium truncate">
-                      {order.items.map((i) => `${i.quantity}x ${i.menuItem.name}`).join(', ')}
+                      {order.items.map((i) => `${i.quantity}x ${i.menuItem.name}${i.selectedPortion ? ` (${i.selectedPortion.label})` : ''}`).join(', ')}
                     </div>
                     <div className="text-[10px] text-slate-500 font-mono">{order.createdAt}</div>
                   </td>
@@ -210,7 +210,10 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({ orders, onUpdateStatus
               {selectedOrder.items.map((it) => (
                 <div key={it.id} className="flex justify-between text-xs">
                   <div>
-                    <span className="font-medium text-white">{it.quantity}x {it.menuItem.name}</span>
+                    <span className="font-medium text-white">
+                      {it.quantity}x {it.menuItem.name}
+                      {it.selectedPortion ? ` (${it.selectedPortion.label})` : ''}
+                    </span>
                     {it.selectedAddOns?.length > 0 && (
                       <div className="text-[10px] text-slate-400">
                         {it.selectedAddOns.map((a) => a.name).join(', ')}

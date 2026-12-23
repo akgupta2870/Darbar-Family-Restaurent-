@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Sparkles, Users, Award, BookOpen, UtensilsCrossed, Calendar, ShieldCheck, Heart } from 'lucide-react';
-import { darbarInteriorImg, darbarFeastImg, butterChickenImg, biryaniImg } from '../../data/mockData';
+import { Calendar, UtensilsCrossed, Coffee, Award, Users } from 'lucide-react';
+import { darbarInteriorImg, darbarFeastImg } from '../../data/mockData';
+import { RESTAURANT_CONFIG } from '../../config/restaurantConfig';
 import { ReservationModal } from './ReservationModal';
 
 export const StorySection: React.FC = () => {
@@ -8,137 +9,85 @@ export const StorySection: React.FC = () => {
 
   return (
     <div className="py-12 md:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      {/* Intro Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-3.5 py-1.5 rounded-full border border-amber-300">
-          <Sparkles className="w-3.5 h-3.5 text-amber-700" />
-          <span>Royal Heritage & Fine Family Dining</span>
+      <div className="text-center max-w-3xl mx-auto space-y-4">
+        <div className="darbar-ornament text-xs font-semibold tracking-[0.2em] text-[#b87d14]">
+          ABOUT US
         </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-stone-900 tracking-tight">
-          "अच्छा खाना... बेहतर माहौल... यहीं है दरबार"
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#2c1d13] tracking-tight [text-wrap:balance]">
+          Where Taste Meets Royalty
         </h1>
-        <p className="text-sm sm:text-base text-stone-600 leading-relaxed font-normal">
-          <strong className="text-stone-900 font-semibold">Your Style... Our Priority.</strong> Designed with warmth and elegance for families, friends, and discerning food lovers. Experience the royal ambiance of Darbar — from private air-conditioned family cabins to celebratory party halls and lightning-fast home delivery.
+        <p className="text-sm sm:text-base text-[#5c4636] leading-relaxed">
+          Darbar Cafe &amp; Restaurant is a warm, modern Indian family restaurant where classic flavours meet genuine hospitality. Whether you are joining us with parents, children, friends, or colleagues, every dish is prepared fresh to bring comfort and joy to your table.
         </p>
       </div>
 
-      {/* Visual Ambiance Showcase */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        <div className="md:col-span-7 rounded-3xl overflow-hidden border border-amber-200 shadow-xl relative aspect-[16/10] bg-stone-100 group">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#e5d8c5] shadow-sm shadow-[#2c1d13]/5 relative min-h-[300px] bg-[#f2eadc]">
           <img
             src={darbarInteriorImg}
-            alt="Darbar Fine Dining Family Restaurant & Royal Interior"
-            className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
+            alt="Darbar Cafe and Restaurant Family Dining Hall"
             referrerPolicy="no-referrer"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent" />
-          <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-            <div>
-              <span className="text-xs text-amber-300 font-bold uppercase tracking-wider">
-                Darbar Fine Dining & Cafe
-              </span>
-              <h3 className="text-xl sm:text-2xl font-serif font-bold text-white mt-1">
-                Luxury Seating, Private Cabins & Royal Ambiance
-              </h3>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#24170f]/75 via-transparent to-transparent" />
+          <div className="absolute bottom-6 left-6 right-6">
+            <div className="text-xs text-[#f5dba0] font-medium">
+              {RESTAURANT_CONFIG.name}
             </div>
-            <div className="px-3 py-1.5 rounded-xl bg-amber-500 text-stone-950 font-bold text-xs shadow-md">
-              Open 7 Days
-            </div>
+            <h2 className="text-2xl font-serif font-bold text-white mt-1">
+              Classic Flavours &amp; Warm Family Hospitality
+            </h2>
           </div>
         </div>
 
-        {/* Fine Dining Features List */}
-        <div className="md:col-span-5 space-y-4">
-          <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2 hover:border-amber-300 transition-colors">
-            <div className="flex items-center gap-2.5 text-amber-900 font-bold text-sm">
-              <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
-                <Users className="w-4 h-4" />
-              </div>
-              <span>Air-Conditioned Private Family Cabins</span>
-            </div>
-            <p className="text-xs text-stone-600 leading-relaxed pl-10">
-              Spacious and cozy private booths tailored for memorable family dinners, elders' comfort, and private conversations away from the main rush.
-            </p>
+        <div className="lg:col-span-5 rounded-2xl overflow-hidden border border-[#e5d8c5] bg-white shadow-sm shadow-[#2c1d13]/5 flex flex-col justify-between">
+          <div className="relative flex-1 min-h-[260px] bg-[#f2eadc]">
+            <img
+              src={darbarFeastImg}
+              alt="Darbar Family Feast Table"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2 hover:border-amber-300 transition-colors">
-            <div className="flex items-center gap-2.5 text-amber-900 font-bold text-sm">
-              <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
-                <Heart className="w-4 h-4" />
+          <div className="p-6 border-t border-[#ece1cf] flex items-center justify-between gap-4">
+            <div>
+              <div className="text-base font-serif font-bold text-[#2c1d13]">
+                Reserve a Family Table
               </div>
-              <span>Kitty Parties, Birthdays & Celebrations</span>
-            </div>
-            <p className="text-xs text-stone-600 leading-relaxed pl-10">
-              Complete party arrangements, celebratory balloon decor, banquet thalis, and custom cake-cutting setups for milestone birthdays and anniversaries.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-white border border-stone-200 shadow-xs space-y-2 hover:border-amber-300 transition-colors">
-            <div className="flex items-center gap-2.5 text-amber-900 font-bold text-sm">
-              <div className="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center">
-                <Award className="w-4 h-4" />
+              <div className="text-xs text-[#5c4636]">
+                Private cabins &amp; celebrations
               </div>
-              <span>Authentic Clay Tandoor & Mughlai Mastery</span>
             </div>
-            <p className="text-xs text-stone-600 leading-relaxed pl-10">
-              Zero compromises on authenticity. Slow-simmered handi gravies, marinated tandoor sizzlers, and long-grain aged basmati dum biryanis cooked fresh daily.
-            </p>
-          </div>
-
-          <div className="pt-2 flex gap-3">
             <button
+              type="button"
               onClick={() => setIsReservationOpen(true)}
-              className="flex-1 py-3 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="px-4 py-2.5 rounded-xl bg-[#b87d14] hover:bg-[#9f6a0e] text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Book Table / Cabin</span>
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Book Table</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Feast Highlight Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-amber-200/80 p-6 sm:p-10 shadow-sm">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          <div className="md:col-span-6 space-y-4">
-            <span className="text-[11px] font-bold uppercase tracking-wider bg-amber-200/70 text-amber-900 px-3 py-1 rounded-full border border-amber-300">
-              Chef's Royal Feast
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-stone-900 leading-tight">
-              Enjoy the Royal Darbar Dining Spread at Home
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              Every dish that makes Darbar a beloved dining destination is packed with multi-layered insulated containers to ensure it arrives at your table steaming hot, just like inside our dining hall.
-            </p>
-            <div className="grid grid-cols-2 gap-3 pt-2 text-xs font-medium text-stone-700">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Spill-proof royal packaging</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {[
+          { icon: UtensilsCrossed, title: 'Fine Family Dining', desc: 'Royal curries, biryanis & slow-cooked Mandi' },
+          { icon: Coffee, title: 'Café Favourites', desc: 'Momos, pizza, pasta, sandwiches & desserts' },
+          { icon: Award, title: 'Quality & Hygiene', desc: 'Fresh spices & daily preparation you can trust' },
+          { icon: Users, title: 'Welcoming Ambience', desc: 'Comfortable seating for every generation' },
+        ].map((pillar) => {
+          const Icon = pillar.icon;
+          return (
+            <div key={pillar.title} className="p-6 rounded-2xl bg-white border border-[#e5d8c5] shadow-xs space-y-2.5">
+              <div className="w-10 h-10 rounded-xl bg-[#fdf3dc] border border-[#e6cf98] flex items-center justify-center text-[#b87d14]">
+                <Icon className="w-5 h-5" />
               </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Direct restaurant pricing</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Live WhatsApp status updates</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Pure veg & non-veg options</span>
-              </div>
+              <div className="font-serif font-bold text-[#2c1d13] text-base">{pillar.title}</div>
+              <div className="text-xs text-[#5c4636] leading-relaxed">{pillar.desc}</div>
             </div>
-          </div>
-
-          <div className="md:col-span-6 rounded-2xl overflow-hidden shadow-lg border-2 border-white aspect-[4/3] bg-stone-100">
-            <img
-              src={darbarFeastImg}
-              alt="Darbar Royal Feast Spread"
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
+          );
+        })}
       </div>
 
       <ReservationModal

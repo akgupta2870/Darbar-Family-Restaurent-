@@ -1,13 +1,65 @@
 export type FoodCategory =
-  | 'Starters'
-  | 'Main Course'
-  | 'Breads'
-  | 'Rice & Biryani'
-  | 'Chinese'
-  | 'Beverages'
-  | 'Desserts';
+  | 'Momos – Paneer and Chicken'
+  | 'Pizza'
+  | 'Pasta'
+  | 'Chinese Veg'
+  | 'Chinese Non-Veg'
+  | 'Noodles'
+  | 'Soup'
+  | 'Fried Rice'
+  | 'Main Course – Veg'
+  | 'Main Course – Chicken'
+  | 'Main Course – Egg'
+  | 'Main Course – Mutton'
+  | 'Dal'
+  | 'Rice'
+  | 'Biryani'
+  | 'Salad and Raita'
+  | 'Breads and Naan'
+  | 'Papad'
+  | 'Tandoor – Veg'
+  | 'Snacks'
+  | 'Desserts'
+  | 'Sandwiches'
+  | 'Darbar Special Mandi'
+  | 'Kababs'
+  | 'Tandoori Non-Veg';
+
+export const MENU_CATEGORIES: FoodCategory[] = [
+  'Darbar Special Mandi',
+  'Kababs',
+  'Tandoori Non-Veg',
+  'Momos – Paneer and Chicken',
+  'Pizza',
+  'Pasta',
+  'Chinese Veg',
+  'Chinese Non-Veg',
+  'Noodles',
+  'Soup',
+  'Fried Rice',
+  'Main Course – Veg',
+  'Main Course – Chicken',
+  'Main Course – Egg',
+  'Main Course – Mutton',
+  'Dal',
+  'Rice',
+  'Biryani',
+  'Salad and Raita',
+  'Breads and Naan',
+  'Papad',
+  'Tandoor – Veg',
+  'Snacks',
+  'Desserts',
+  'Sandwiches',
+];
 
 export type FoodType = 'veg' | 'non-veg';
+
+export interface PortionOption {
+  id: string;
+  label: string;
+  price: number;
+}
 
 export interface AddOnOption {
   id: string;
@@ -19,19 +71,28 @@ export interface MenuItem {
   id: string;
   name: string;
   category: FoodCategory;
+  subGroup?: string;
   description: string;
-  price: number;
+  price: number; // default/starting price (portions[0].price when portions exist)
   type: FoodType;
   image: string;
   isBestseller?: boolean;
+  isSpecial?: boolean;
+  isMadeToOrder?: boolean;
   isAvailable: boolean;
   preparationTimeMinutes?: number;
+  preparationTimeLabel?: string; // e.g., "30 Min", "40 Min", "On Order"
+  portions?: PortionOption[];
+  portionNote?: string; // e.g., "8pcs", "6pcs", "Dry / Gravy", "2 Scoop"
+  needsVerification?: boolean;
+  verificationNote?: string;
   availableAddOns?: AddOnOption[];
 }
 
 export interface CartItem {
   id: string; // unique cart entry id
   menuItem: MenuItem;
+  selectedPortion?: PortionOption;
   quantity: number;
   selectedAddOns: AddOnOption[];
   specialInstructions?: string;

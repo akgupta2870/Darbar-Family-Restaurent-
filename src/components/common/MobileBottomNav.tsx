@@ -10,56 +10,42 @@ interface MobileBottomNavProps {
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ currentView, onNavigate }) => {
   const { totalItemsCount, setIsCartOpen } = useCart();
 
+  const linkClass = (active: boolean) =>
+    `flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium transition-colors cursor-pointer ${
+      active ? 'text-[#b87d14] font-semibold' : 'text-[#5c4636] hover:text-[#2c1d13]'
+    }`;
+
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 px-2 py-1.5 flex items-center justify-around h-14 shadow-lg">
-      <button
-        onClick={() => onNavigate('home')}
-        className={`flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium transition-colors ${
-          currentView === 'home' ? 'text-amber-700 font-bold' : 'text-stone-500 hover:text-stone-900'
-        }`}
-      >
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#fdfbf7]/95 backdrop-blur-md border-t border-[#e5d8c5] px-2 flex items-center justify-around h-14 shadow-lg shadow-[#2c1d13]/5">
+      <button type="button" onClick={() => onNavigate('home')} className={linkClass(currentView === 'home')}>
         <Home className="w-4 h-4 mb-0.5" />
         <span>Home</span>
       </button>
 
-      <button
-        onClick={() => onNavigate('menu')}
-        className={`flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium transition-colors ${
-          currentView === 'menu' ? 'text-amber-700 font-bold' : 'text-stone-500 hover:text-stone-900'
-        }`}
-      >
+      <button type="button" onClick={() => onNavigate('menu')} className={linkClass(currentView === 'menu')}>
         <UtensilsCrossed className="w-4 h-4 mb-0.5" />
         <span>Menu</span>
       </button>
 
-      <button
-        onClick={() => onNavigate('offers')}
-        className={`flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium transition-colors ${
-          currentView === 'offers' ? 'text-amber-700 font-bold' : 'text-stone-500 hover:text-stone-900'
-        }`}
-      >
+      <button type="button" onClick={() => onNavigate('offers')} className={linkClass(currentView === 'offers')}>
         <Tag className="w-4 h-4 mb-0.5" />
         <span>Offers</span>
       </button>
 
-      <button
-        onClick={() => onNavigate('track')}
-        className={`flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium transition-colors ${
-          currentView === 'track' ? 'text-amber-700 font-bold' : 'text-stone-500 hover:text-stone-900'
-        }`}
-      >
+      <button type="button" onClick={() => onNavigate('track')} className={linkClass(currentView === 'track')}>
         <Clock className="w-4 h-4 mb-0.5" />
         <span>Orders</span>
       </button>
 
       <button
+        type="button"
         onClick={() => setIsCartOpen(true)}
-        className="flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium text-stone-600 hover:text-stone-900 relative"
+        className="flex flex-col items-center justify-center w-14 py-1 text-[10px] font-medium text-[#5c4636] hover:text-[#b87d14] relative cursor-pointer"
       >
         <div className="relative">
           <ShoppingBag className="w-4 h-4 mb-0.5" />
           {totalItemsCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 bg-amber-500 text-stone-950 text-[10px] font-bold px-1 rounded-full tabular-nums">
+            <span className="absolute -top-1.5 -right-2.5 bg-[#b87d14] text-white text-[9px] font-bold font-mono tabular-nums px-1 rounded">
               {totalItemsCount}
             </span>
           )}
